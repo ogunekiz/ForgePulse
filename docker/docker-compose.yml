@@ -1,0 +1,111 @@
+services:
+  mssql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: forgepulse-mssql
+    restart: "no"
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "ForgePulse_StrongPassword!2026"
+      MSSQL_PID: "Developer"
+    ports:
+      - "11433:1433"
+    volumes:
+      - forgepulse_mssql_data:/var/opt/mssql
+    networks:
+      - forgepulse-net
+    deploy:
+      resources:
+        limits:
+          cpus: "1.50"
+          memory: 2048M
+
+  odoo-db:
+    image: postgres:16-alpine
+    container_name: forgepulse-odoo-db
+    restart: "no"
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: "ForgePulse_OdooDb!2026"
+    ports:
+      - "15432:5432"
+    volumes:
+      - forgepulse_odoo_pgdata:/var/lib/postgresql/data
+    networks:
+      - forgepulse-net
+    deploy:
+      resources:
+        limits:
+          cpus: "0.75"
+          memory: 768M
+
+  odoo:
+    image: odoo:17.0
+    container_name: forgepulse-odoo
+    restart: "no"
+    depends_on:
+      - odoo-db
+    environment:
+      HOST: odoo-db
+      PORT: "5432"
+      USER: odoo
+      PASSWORD: "ForgePulse_OdooDb!2026"
+    ports:
+      - "18069:8069"
+    volumes:
+      - forgepulse_odoo_data:/var/lib/odoo
+    networks:
+      - forgepulse-net
+    deploy:
+      resources:
+        limits:
+          cpus: "1.25"
+          memory: 1536M
+
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    container_name: forgepulse-rabbitmq
+    restart: "no"
+    environment:
+      RABBITMQ_DEFAULT_USER: forgepulse
+      RABBITMQ_DEFAULT_PASS: "ForgePulse_Mq!2026"
+    ports:
+      - "15672:15672"
+      - "15673:5672"
+    volumes:
+      - forgepulse_rabbitmq_data:/var/lib/rabbitmq
+    networks:
+      - forgepulse-net
+    deploy:
+      resources:
+        limits:
+          cpus: "0.75"
+          memory: 1024M
+
+  mosquitto:
+    image: eclipse-mosquitto:2.0
+    container_name: forgepulse-mosquitto
+    restart: "no"
+    ports:
+      - "11883:1883"
+    volumes:
+      - ./mosquitto/config/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - forgepulse_mosquitto_data:/mosquitto/data
+    networks:
+      - forgepulse-net
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 512M
+
+volumes:
+  forgepulse_mssql_data:
+  forgepulse_odoo_pgdata:
+  forgepulse_odoo_data:
+  forgepulse_rabbitmq_data:
+  forgepulse_mosquitto_data:
+
+networks:
+  forgepulse-net:
+    driver: bridge
