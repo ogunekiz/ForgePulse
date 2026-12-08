@@ -50,6 +50,8 @@ Mosquitto MQTT: localhost:11883
 
 RabbitMQ Management: http://localhost:15672
 
+<img width="1693" height="428" alt="docker" src="https://github.com/user-attachments/assets/ab15748f-471d-4d15-9816-e49e36612b22" />
+
 ### 2. Veritabanı Şeması ve Stored Procedure Kurulumu (init/ Klasörü)
 
 ForgePulseDb veritabanı tablolarının, başlangıç lot kayıtlarının (LOT-2026-PP01, LOT-2026-PP02) ve OEE / Kalite Kapısı prosedürlerinin oluşturulması için init/ klasörü altındaki SQL betiklerini sırasıyla çalıştırın:
@@ -68,6 +70,8 @@ Products menüsünde Internal Reference değeri OEM-BUMPER-CLIP-A1 olan bir ür�
 
 Manufacturing Orders menüsünden bu ürün için bir üretim emri oluşturup Confirm durumuna getirin.
 
+<img width="1916" height="438" alt="odoo" src="https://github.com/user-attachments/assets/20a7bf34-cd64-487a-b007-e8c5896afda4" />
+
 ### 4. Backend API (.NET 9.0) Başlatma
 
 ForgePulse.Api/appsettings.json dosyasındaki MS SQL bağlantı dizesi ve Odoo JSON-RPC kimlik bilgilerinin yerel ortamınızla eşleştiğini doğrulayın.
@@ -75,6 +79,8 @@ ForgePulse.Api/appsettings.json dosyasındaki MS SQL bağlantı dizesi ve Odoo J
 Visual Studio 2022 ile ForgePulse.sln dosyasını açıp ForgePulse.Api projesini başlatın (veya terminalden dotnet run çalıştırın).
 
 API dokümantasyonu için https://localhost:7001/scalar/v1 adresini kullanabilirsiniz.
+
+<img width="1798" height="956" alt="api" src="https://github.com/user-attachments/assets/141b7282-b59f-4801-b375-783b6076ea7b" />
 
 ### 5. Frontend Operatör Paneli (React 19) Başlatma
 
@@ -84,6 +90,8 @@ npm install
 npm run dev
 ```
 Arayüz http://localhost:5173 adresinde açılacaktır.
+
+<img width="1126" height="769" alt="dashboard" src="https://github.com/user-attachments/assets/fb4c3120-ae57-44a2-a289-93455e1e75d8" />
 
 ### Doğrulama Senaryoları
 
